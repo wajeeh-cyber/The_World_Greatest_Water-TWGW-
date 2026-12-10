@@ -11,7 +11,7 @@ export default function OpeningQuote() {
         />
 
         <div className="mx-auto mt-14 max-w-xl">
-          <YouTubeEmbed url="https://www.youtube.com/embed/81I76Upp8uU?rel=0" />
+          <YouTubeEmbed url="https://www.youtube.com/embed/WOzKn_A3vaU?rel=0" />
         </div>
       </div>
     </section>

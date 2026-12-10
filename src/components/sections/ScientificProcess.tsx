@@ -130,8 +130,9 @@ export default function ScientificProcess() {
           <GradientDivider width="w-24" />
         </div>
         <p className="mx-auto mt-6 max-w-xl font-inter text-base text-body">
-          Every bottle of ELEV8 WATER undergoes the following — aligned to the
-          seven centres of understanding.
+          Every bottle of THE WORLD’S GREATEST WATER. ELEV8 WATER experiences the
+          following elements in alignment with the spiritual and physical connection
+          to THE GRAND DESIGN. LIFE
         </p>
 
         {/* Steps Container */}

@@ -306,7 +306,7 @@ function MarketFallbackList({ onBecomeRetailer }: { onBecomeRetailer: (market: R
   return (
     <div className="mt-10">
       <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-        Priority Markets By Continent
+        MARKETPLACE BY CONTINENT
       </p>
       <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {CONTINENT_ORDER.map((continent) => {

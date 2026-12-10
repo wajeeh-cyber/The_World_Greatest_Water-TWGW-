@@ -612,7 +612,7 @@ export const BOTTLES: Bottle[] = [
     placeholder: false,
     image: "/images/bottles2/ALL.png",
     blurb: "Everyone without Exception. The GRAND DESIGN. I will ELEV8 my awareness to see ALL as ONE. In times like this, self development and mental awareness will enhance the quality of life for ALL and promote the spread of love and happiness with all consciousness, bringing joy to homes and families worldwide.",
-    shortBlurb: "Everyone WITHOUT EXCEPTION. THE GRAND DESIG.",
+    shortBlurb: "Everyone WITHOUT EXCEPTION. THE GRAND DESIGN.",
   },
   {
     name: "YOU",
@@ -675,7 +675,7 @@ export const BOTTLES: Bottle[] = [
     placeholder: false,
     image: "/images/bottles2/MINDSET.png",
     blurb: "I will ELEV8 my MINDSET by understanding that my mind is the most powerful tool I possess. I will feed my mind with positive empowering thoughts and information. What I consistently think about I bring about. My MINDSET creates my reality.",
-    shortBlurb: "My perspective of myself and the world around me.",
+    shortBlurb: "My perspective of myself and the world inside me.",
   },
   {
     name: "GRATITUDE",
