@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
-import { sendWaitlistConfirmation } from "@/lib/email/send";
+import { sendAdminFormNotification, sendWaitlistConfirmation } from "@/lib/email/send";
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Failed to join waitlist. Please try again." }, { status: 500 });
   }
 
+  if (!error) await sendAdminFormNotification("waitlist", { email, source });
   await sendWaitlistConfirmation(email);
 
   return NextResponse.json({ success: true }, { status: 201 });

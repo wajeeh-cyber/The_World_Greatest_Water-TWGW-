@@ -74,11 +74,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  await sendAdminFormNotification(b.form_type, {
-    name: data.name,
-    email,
-    message: data.message,
-  });
+  await sendAdminFormNotification(b.form_type, data);
 
   return NextResponse.json({ success: true }, { status: 201 });
 }

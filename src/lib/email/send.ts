@@ -3,7 +3,6 @@ import { welcomeEmail } from "./templates/welcome";
 import { orderConfirmationEmail } from "./templates/orderConfirmation";
 import { passwordResetEmail } from "./templates/passwordReset";
 import { waitlistConfirmationEmail } from "./templates/waitlistConfirmation";
-import { adminNotificationEmail } from "./templates/adminNotification";
 import { courseEnrollmentEmail } from "./templates/courseEnrollment";
 import { shippingConfirmationEmail } from "./templates/shippingConfirmation";
 import { orderDeliveredEmail } from "./templates/orderDelivered";
@@ -214,21 +213,31 @@ export async function sendOrderCancellation(to: string, orderNumber: string, was
 
 export async function sendAdminFormNotification(
   formType: string,
-  data: { name?: string; email: string; message?: string },
+  data: Record<string, string>,
 ) {
-  try {
-    const replyTo = process.env.RESEND_REPLY_TO;
-    if (!replyTo) return;
-
-    const { subject, html } = adminNotificationEmail({
-      formType,
-      name: data.name,
-      email: data.email,
-      date: new Date().toLocaleString("en-US"),
-      message: data.message,
-    });
-    await getResendClient().emails.send({ from: fromAddress(), to: replyTo, subject, html });
-  } catch (err) {
-    logFailure("sendAdminFormNotification", err);
+  const recipients = ["info@theworldsgreatestwater.com", "Theworldsgreatestwater@gmail.com"];
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    console.error("Inquiry notification unavailable: missing mail configuration");
+    return;
   }
+
+  // Never let a public submission select recipients or supply HTML or headers.
+  const fields = ["name", "firstName", "lastName", "email", "phone", "company",
+    "subject", "topic", "interest", "message", "source"];
+  const text = ["New website inquiry: " + formType, ...fields
+    .filter(key => Object.prototype.hasOwnProperty.call(data, key) && data[key])
+    .map(key => key + ": " + data[key])].join("\n\n");
+
+  await Promise.all(recipients.map(async (to, index) => {
+    try {
+      const result = await getResendClient().emails.send({
+        from: fromAddress(), to, subject: "New website inquiry: " + formType, text,
+      });
+      if (result.error || !result.data?.id) {
+        console.error("Inquiry notification rejected", index, result.error?.name);
+      }
+    } catch {
+      console.error("Inquiry notification failed", index);
+    }
+  }));
 }
