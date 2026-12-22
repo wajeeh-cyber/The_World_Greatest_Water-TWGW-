@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createInquiryClient } from "@/lib/supabase/inquiries";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendAdminFormNotification, sendWaitlistConfirmation } from "@/lib/email/send";
 
@@ -30,11 +30,12 @@ export async function POST(request: NextRequest) {
   }
   const source = typeof b.source === "string" ? b.source.trim().slice(0, 100) : "unknown";
 
-  const admin = createAdminClient();
+  const admin = createInquiryClient();
   const { error } = await admin.from("waitlist").insert({ email, source });
 
   // A unique-constraint hit just means they're already on the list — treat as success.
   if (error && error.code !== "23505") {
+    console.error("Waitlist insert failed", error.code);
     return NextResponse.json({ error: "Failed to join waitlist. Please try again." }, { status: 500 });
   }
 

@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzerInit from "@next/bundle-analyzer";
 
+// Exclude incorrectly prefixed integration credentials from the compiler.
+// Vercel injects runtime credentials separately into server functions.
+if (process.env.NEXT_PHASE === "phase-production-build" || process.argv.includes("build") || process.env.NODE_ENV === "development") {
+  for (const key of Object.keys(process.env)) {
+    if (/^(NEXT_PUBLIC_){1,2}SUPABASE_ANON_KEY_/.test(key)) delete process.env[key];
+  }
+}
+
 const withBundleAnalyzer = withBundleAnalyzerInit({
   enabled: process.env.ANALYZE === "true",
 });

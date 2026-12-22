@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createInquiryClient } from "@/lib/supabase/inquiries";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendAdminFormNotification } from "@/lib/email/send";
 
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     data[key] = value.trim().slice(0, MAX_FIELD_LENGTH);
   }
 
-  const admin = createAdminClient();
+  const admin = createInquiryClient();
   const { error } = await admin.from("form_submissions").insert({
     form_type: b.form_type,
     data,
@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (error) {
+    console.error("Inquiry insert failed", error.code);
     return NextResponse.json(
       { error: "Failed to submit. Please try again." },
       { status: 500 },
